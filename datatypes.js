@@ -26,11 +26,9 @@ const DataTypes = {
 	},
 
 	string(str, unit = '') {
-		if(str.startsWith("http://") || str.startsWith("https://")){
-			const url = URL.parse(str);
-			if (url) {
-				return _.toLink(url.toString());
-			}
+		// URI templates (e.g. https://{bucket}.example.com) are not links
+		if ((str.startsWith("http://") || str.startsWith("https://")) && !/[{}]/.test(str) && URL.parse(str)) {
+			return _.toLink(str);
 		}
 		return _.unit(_.e(str).replace(/(\r\n|\r|\n){2,}/g, '<br>'), unit);
 	},

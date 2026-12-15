@@ -1899,6 +1899,7 @@
 				},
 				"platform": {
 					"label": "Host",
+					"format": "Text",
 					"order": 3
 				},
 				"region": {

@@ -153,6 +153,7 @@ The most important methods are:
 * Software (formats the list of software as defined in the processing extension)
 * TemporalExtent (array with two timestamps formatted as temporal range, see Timestamp) - add `shorten:  true` to the field spec to render a shorter version (i.e. date only)
 * TemporalExtents (array containing a temporal extent per element, which is rendered using `TemporalExtent`, see above)
+* Text (plain text, e.g. for URLs or URI templates that should not be rendered as links)
 * Transform (makes 2D numerical arrays, e.g. the `proj:transform` field, better readable)
 * Timestamp (ISO8601 timestamp formatted according to local rules)
 * Url (Formats a STAC Link Object)

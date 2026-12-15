@@ -13,6 +13,10 @@ const Formatters = {
 		return _.toLink(value, title, parent.rel || "");
 	},
 
+	formatText(value) {
+		return _.e(String(value));
+	},
+
 	formatLink(value) {
 		return _.toList(value, false, value => _.toLink(value.href, value.title, value.rel));
 	},
