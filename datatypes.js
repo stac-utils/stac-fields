@@ -27,7 +27,7 @@ const DataTypes = {
 
 	string(str, unit = '') {
 		// URI templates (e.g. https://{bucket}.example.com) are not links
-		if ((str.startsWith("http://") || str.startsWith("https://")) && !/[{}]/.test(str) && URL.parse(str)) {
+		if ((str.startsWith("http://") || str.startsWith("https://")) && !str.includes("{") && !str.includes("}") && URL.parse(str)) {
 			return _.toLink(str);
 		}
 		return _.unit(_.e(str).replace(/(\r\n|\r|\n){2,}/g, '<br>'), unit);
