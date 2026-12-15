@@ -1892,7 +1892,7 @@
 					"label": "Type",
 					"order": 2,
 					"mapping": {
-						"s3": "S3 (Amazon Web Services)",
+						"aws-s3": "S3 (Amazon Web Services)",
 						"custom-s3": "S3 (self-hosted)",
 						"ms-azure": "Microsoft Azure"
 					}
