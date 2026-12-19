@@ -106,8 +106,8 @@ const Formatters = {
 			case 'application/vnd.google-earth.kml+xml':
 			case 'application/vnd.google-earth.kmz':
 				return 'KML';
-			case 'application/geopackage+vnd.sqlite3': // deprecated
 			case 'application/geopackage+sqlite3':
+			case 'application/geopackage+vnd.sqlite3': // deprecated
 				return 'GeoPackage';
 			case 'text/html':
 			case 'application/html':
@@ -120,37 +120,29 @@ const Formatters = {
 			case 'application/pdf':
 				return short ? 'PDF' : 'PDF document';
 			case 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
-				return short ? 'DOCX' : 'Word document (DOCX)';
-			// content-type returns lowercase types
-			case 'application/vnd.ms-word.document.macroenabled.12':
-				return short ? 'DOCM' : 'Word document with macros (DOCM)';
 			case 'application/msword':
-				return short ? 'DOC' : 'Word document (DOC)';
+			case 'application/vnd.ms-word.document.macroenabled.12':
+				return short ? 'Word' : 'Word document';
 			case 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':
-				return short ? 'XLSX' : 'Excel spreadsheet (XLSX)';
-			case 'application/vnd.ms-excel.sheet.macroenabled.12':
-				return short ? 'XLSM' : 'Excel spreadsheet with macros (XLSM)';
-			case 'application/vnd.ms-excel.sheet.binary.macroenabled.12':
-				return short ? 'XLSB' : 'Excel binary spreadsheet (XLSB)';
 			case 'application/vnd.ms-excel':
-				return short ? 'XLS' : 'Excel spreadsheet (XLS)';
+			case 'application/vnd.ms-excel.sheet.macroenabled.12':
+			case 'application/vnd.ms-excel.sheet.binary.macroenabled.12':
+				return short ? 'Excel' : 'Excel spreadsheet';
 			case 'application/vnd.openxmlformats-officedocument.presentationml.presentation':
-				return short ? 'PPTX' : 'PowerPoint presentation (PPTX)';
-			case 'application/vnd.ms-powerpoint.presentation.macroenabled.12':
-				return short ? 'PPTM' : 'PowerPoint presentation with macros (PPTM)';
 			case 'application/vnd.ms-powerpoint':
-				return short ? 'PPT' : 'PowerPoint presentation (PPT)';
+			case 'application/vnd.ms-powerpoint.presentation.macroenabled.12':
+				return short ? 'PowerPoint' : 'PowerPoint presentation';
 			case 'application/vnd.oasis.opendocument.text':
-				return short ? 'ODT' : 'OpenDocument text (ODT)';
+				return short ? 'Writer' : 'Writer document (OpenDocument)';
 			case 'application/vnd.oasis.opendocument.spreadsheet':
-				return short ? 'ODS' : 'OpenDocument spreadsheet (ODS)';
+				return short ? 'Calc' : 'Calc spreadsheet (OpenDocument)';
 			case 'application/vnd.oasis.opendocument.presentation':
-				return short ? 'ODP' : 'OpenDocument presentation (ODP)';
+				return short ? 'Impress' : 'Impress presentation (OpenDocument)';
 			case 'application/vnd.oasis.opendocument.graphics':
-				return short ? 'ODG' : 'OpenDocument drawing (ODG)';
+				return short ? 'Draw' : 'Draw drawing (OpenDocument)';
 			case 'application/atom+xml':
 				return short ? 'Atom' : 'Atom feed';
-			case 'application/vnd.oai.openapi+json': // OGC API - Features: https://docs.ogc.org/is/17-069r4/17-069r4.html
+			case 'application/vnd.oai.openapi+json': // unofficial, OGC API - Features: https://docs.ogc.org/is/17-069r4/17-069r4.html
 			case 'application/vnd.oai.openapi': // unofficial: https://datatracker.ietf.org/doc/draft-ietf-httpapi-rest-api-mediatypes/
 			case 'application/openapi+json': // unofficial: https://datatracker.ietf.org/doc/draft-ietf-httpapi-rest-api-mediatypes/
 				return short ? 'OpenAPI' : 'OpenAPI definition';
@@ -167,9 +159,8 @@ const Formatters = {
 				return short ? 'GZIP' : 'GZIP archive';
 			case 'application/x-tar': // unofficial: https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/mime.types
 			case 'application/x-gtar': // unofficial: https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/mime.types
-				return short ? 'TAR' : 'TAR archive';
 			case 'application/tar+gzip': // unofficial, application/tar is not registered
-				return short ? 'TAR.GZ' : 'GZIP-compressed TAR archive';
+				return short ? 'TAR' : 'TAR archive';
 			case 'application/vnd.hdfgroup.hdf4':
 			case 'application/x-hdf': // deprecated: https://www.iana.org/assignments/media-types/application/vnd.hdfgroup.hdf4
 				return 'HDF4';
@@ -224,25 +215,14 @@ const Formatters = {
 			case 'application/3dtiles+json': // unofficial: https://github.com/radiantearth/stac-best-practices/blob/main/best-practices-asset-and-link.md
 				return '3D Tiles';
 			case 'model/gltf+json':
-				return short ? 'glTF' : 'glTF 3D model';
 			case 'model/gltf-binary':
-				return short ? 'GLB' : 'glTF binary 3D model (GLB)';
+				return short ? 'glTF' : 'glTF 3D model';
 			case 'model/e57':
 				return short ? 'E57' : 'E57 3D imaging data';
-			case 'model/stl':
-				return short ? 'STL' : 'STL 3D model';
-			case 'model/obj':
-				return short ? 'OBJ' : 'OBJ 3D model';
 			case 'application/vnd.las':
 				return short ? 'LAS' : 'LAS point cloud';
 			case 'application/fits':
-				return short ? 'FITS' : 'Flexible Image Transport System (FITS)';
-			case 'image/fits':
-				return short ? 'FITS' : 'FITS image';
-			case 'application/vnd.cphd': // unofficial, no source found
-				return short ? 'CPHD' : 'Compensated Phase History Data (CPHD)';
-			case 'application/vnd.nasa.pds': // unofficial, no source found
-				return short ? 'PDS' : 'Planetary Data System (PDS)';
+				return short ? 'FITS' : 'Flexible Image Transport System';
 			case 'application/gpx+xml': // unofficial: https://svn.apache.org/repos/asf/httpd/httpd/trunk/docs/conf/mime.types
 				return short ? 'GPX' : 'GPS Exchange Format (GPX)';
 			case 'application/vnd.duckdb': // unofficial, used by third-party tools for DuckDB files
@@ -251,24 +231,21 @@ const Formatters = {
 			case 'application/x-icechunk': // unofficial: https://github.com/dynamical-org/dynamical-stac/blob/main/src/models.py
 			case 'application/vnd.icechunk': // unofficial
 				return short ? 'Icechunk' : 'Icechunk repository';
-			case 'application/vnd.mapbox.style+json': // OGC API - Styles (draft): https://docs.ogc.org/DRAFTS/20-009.html
+			case 'application/vnd.mapbox.style+json': // unofficial, OGC API - Styles (draft): https://docs.ogc.org/DRAFTS/20-009.html
 				return short ? 'Mapbox Style' : 'Mapbox style document';
-			case 'application/vnd.ogc.sld+xml': // OGC API - Styles (draft): https://docs.ogc.org/DRAFTS/20-009.html
+			case 'application/vnd.ogc.sld+xml': // unofficial, OGC API - Styles (draft): https://docs.ogc.org/DRAFTS/20-009.html
 				return short ? 'SLD' : 'Styled Layer Descriptor (SLD)';
 			case 'application/x-qgis-layer-settings': // unofficial: https://github.com/qgis/QGIS/blob/master/debian/qgis.xml
 			case 'application/x-qgis-style': // unofficial, no source found
 				return short ? 'QML' : 'QGIS layer style (QML)';
-			// from OGC 13-026r9: https://docs.ogc.org/is/13-026r9/13-026r9.html
+			// all unofficial, from OGC 13-026r9: https://docs.ogc.org/is/13-026r9/13-026r9.html
 			case 'application/vnd.iso.19139+xml':
 				return short ? 'ISO 19139' : 'ISO 19115 metadata (ISO 19139)';
 			case 'application/vnd.iso.19139-2+xml':
 				return short ? 'ISO 19139-2' : 'ISO 19115-2 metadata (ISO 19139-2)';
 			case 'application/vnd.iso.19115-3+xml':
 				return short ? 'ISO 19115-3' : 'ISO 19115-1 metadata (ISO 19115-3)';
-			// from NASA CMR: https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html
-			case 'application/dif10+xml':
-				return short ? 'DIF 10' : 'DIF 10 metadata';
-			case 'application/vnd.nasa.cmr.umm+json':
+			case 'application/vnd.nasa.cmr.umm+json': // unofficial: https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html
 				return short ? 'UMM' : 'UMM metadata';
 			default: {
 				let [group, format] = media.type.split('/');
